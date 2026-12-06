@@ -1,0 +1,49 @@
+bscs26091_ict_log.txt
+(BSCS26091)
+Task 1: Set up the notebook and install packages
+What I did: Opened a new Google Colab notebook and installed groq, pinecone, pypdf, gradio and langchain-text-splitters.
+Settings: Python 3 runtime, API keys stored in one settings cell (not shared).
+Problems and fixes: None.
+Result: All packages installed.
+
+Task 2: Upload the PDF and extract text
+What I did: Uploaded grokking-deep-learning.pdf and extracted text from every page with pypdf.
+Settings: Book PDF, text-based.
+Problems and fixes: None.
+Result: Text extracted successfully.
+
+Task 3: Chunking and embeddings (200/20, 500/50, 1000/100)
+What I did: Split the text with RecursiveCharacterTextSplitter and created embeddings with Cloudflare Workers AI @cf/baai/bge-large-en-v1.5 (1024 dimensions).
+Settings: chunk size/overlap 200/20, 500/50, 1000/100. Chunk count for 200: 3288.
+Problems and fixes: Cloudflare returned 429 Too Many Requests because I sent all chunks at once and re-ran the cell many times. Fixed by sending chunks in batches of 50 with waiting and retry, and using the same model locally in Colab as a fallback. Also got NameError (embeddings not defined) after a runtime restart; fixed by re-running the cells from the top.
+Result: Embeddings created for all three setups.
+
+Task 4: Store chunks in Pinecone
+What I did: Created one index per setup (bscs26091-chunk200, bscs26091-chunk500, bscs26091-chunk1000) and uploaded the vectors in batches.
+Settings: dimension 1024, cosine metric, serverless aws us-east-1.
+Problems and fixes: Got 409 ALREADY_EXISTS because I ran the create-index cell twice. Fixed by checking the existing index names first and reusing the index if it exists.
+Result: Three indexes created and filled.
+
+Task 5: Connect Groq and write the system prompt
+What I did: Searched Pinecone (top_k=4) for each question and sent the found text, the chat history and my own system prompt to Groq model openai/gpt-oss-20b.
+Settings: top_k=4, model openai/gpt-oss-20b.
+Problems and fixes: Replaced the placeholder system prompt with my own. Handled Gradio chat history formats.
+Result: Chatbot answers from the PDF.
+
+Task 6: Gradio chat window
+What I did: Launched gr.ChatInterface with share=True.
+Settings: share=True.
+Problems and fixes: None.
+Result: Chat window works and keeps follow-up context.
+
+Task 7: Test all three setups
+What I did: Asked the same question to each index and saved the answers.
+Settings: same question, same top_k=4.
+Problems and fixes: None.
+Result: Answers recorded in the report table.
+
+Task 8: Report and GitHub
+What I did: Wrote the report PDF, replaced keys with placeholders in the notebook, uploaded exactly 3 files to the GitHub repo and submitted the link on GCR.
+Settings: Files: bscs26091_ICT_Lab13.ipynb, bscs26091_ICT_Lab13_Report.pdf, bscs26091_ICT_log.txt.
+Problems and fixes: Exposed API keys were deleted and replaced with new ones.
+Result: Submitted.
