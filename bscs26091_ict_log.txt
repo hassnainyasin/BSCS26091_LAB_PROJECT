@@ -47,3 +47,31 @@ What I did: Wrote the report PDF, replaced keys with placeholders in the noteboo
 Settings: Files: bscs26091_ICT_Lab13.ipynb, bscs26091_ICT_Lab13_Report.pdf, bscs26091_ICT_log.txt.
 Problems and fixes: Exposed API keys were deleted and replaced with new ones.
 Result: Submitted.
+
+Lab 14 Log - FastAPI Backend and Guardrail Testing (BSCS26091)
+
+Tasks 1-2: Set up the project
+What I did: Opened my repo in VS Code, added main.py in the root and index.html in the public folder.
+Problems and fixes: [None / describe]
+Result: Project structure ready.
+
+Tasks 3-5: Keys and packages
+What I did: Created .gitignore, .env and requirements.txt, made a virtual environment and installed the packages.
+Settings: Index used: [index name]
+Problems and fixes: [None / describe]
+Result: Packages installed.
+
+Tasks 6-7: System prompt and server
+What I did: Added my system prompt to main.py and ran uvicorn main:app --reload.
+Problems and fixes: [None / describe]
+Result: Chatbot opened at http://127.0.0.1:8000.
+
+Tasks 8-9: Testing
+What I did: Tested normal, follow-up, off-topic and leak questions.
+Problems and fixes: [which replies leaked, and what they mentioned]
+Result: Results recorded in the report.
+
+Tasks 10-11: Guardrail changes
+Change 1: [what I changed] - Why: [what leaked]
+Change 2: [what I changed] - Why: [what leaked]
+Result: No leaks in the final tests, and normal questions were still answered.
