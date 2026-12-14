@@ -2,72 +2,113 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDF Chatbot</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
-    #chat { border: 1px solid #ccc; height: 400px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
-    .msg { margin: 8px 0; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; }
-    .user { background: #d9ecff; text-align: right; }
-    .bot { background: #f0f0f0; }
-    #row { display: flex; gap: 8px; }
-    #input { flex: 1; padding: 8px; }
-    button { padding: 8px 16px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroGuide · NLP & Neural Networks Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <h2>PDF Chatbot</h2>
-  <div id="chat"></div>
-  <div id="row">
-    <input id="input" placeholder="Ask a question about the PDF...">
-    <button id="send">Send</button>
+  <div class="bg-orb bg-orb-one" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="7" r="2.2"></circle>
+            <circle cx="6" cy="17" r="2.2"></circle>
+            <circle cx="18" cy="12" r="2.4"></circle>
+            <path d="M8.1 7.8L15.7 11.1"></path>
+            <path d="M8.1 16.2L15.7 12.9"></path>
+            <path d="M6 9.2V14.8"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>NeuroGuide</h1>
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Online
+            </span>
+          </div>
+          <p class="brand-subtitle">NLP &amp; Neural Networks Study Assistant</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="new-chat-btn" class="icon-btn" type="button" title="Start a new chat" aria-label="Start a new chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span>New Chat</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn icon-only" type="button" title="Toggle color theme" aria-label="Toggle color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="M4.93 4.93l1.41 1.41"></path>
+            <path d="M17.66 17.66l1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="M6.34 17.66l-1.41 1.41"></path>
+            <path d="M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat-area" aria-live="polite" aria-label="Chat messages">
+      <section id="welcome-card" class="welcome-card">
+        <div class="welcome-badge">Study Companion</div>
+        <h2>Explore NLP &amp; Neural Networks</h2>
+        <p>Ask focused questions about architectures, training, embeddings, attention, and language models. Follow-up questions stay linked to your current session.</p>
+        <div class="prompt-grid" aria-label="Suggested questions">
+          <button type="button" class="prompt-chip" data-prompt="How do neural networks learn through backpropagation?">
+            How does backpropagation work?
+          </button>
+          <button type="button" class="prompt-chip" data-prompt="What is self-attention in transformer models?">
+            Explain self-attention in transformers
+          </button>
+          <button type="button" class="prompt-chip" data-prompt="Why are word embeddings useful in natural language processing?">
+            Why use word embeddings in NLP?
+          </button>
+          <button type="button" class="prompt-chip" data-prompt="What is the difference between RNNs and LSTMs?">
+            Compare RNNs and LSTMs
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="composer-wrap">
+      <form id="chat-form" class="composer" novalidate>
+        <textarea
+          id="input"
+          class="composer-input"
+          rows="1"
+          placeholder="Ask a question about NLP or neural networks..."
+          aria-label="Message input"
+          autocomplete="off"
+        ></textarea>
+        <button id="send" class="send-btn" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+          </svg>
+        </button>
+      </form>
+      <div class="composer-hint">
+        <span>Press <kbd>Enter</kbd> to send &middot; <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</span>
+      </div>
+    </footer>
   </div>
-
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("input");
-    const button = document.getElementById("send");
-
-    // One id per page load = one chat. Refreshing the page starts a new chat.
-    const sessionId = crypto.randomUUID();
-
-    function addMessage(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
-
-    async function send() {
-      const message = input.value.trim();
-      if (!message) return;
-
-      addMessage(message, "user");
-      input.value = "";
-      button.disabled = true;
-      const reply = addMessage("Thinking...", "bot");
-
-      try {
-        const response = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: message, session_id: sessionId })
-        });
-        if (!response.ok) throw new Error("Server error " + response.status);
-        const data = await response.json();
-        reply.textContent = data.answer;
-      } catch (error) {
-        reply.textContent = "Error: " + error.message;
-      }
-
-      button.disabled = false;
-      input.focus();
-    }
-
-    button.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-  </script>
 </body>
 </html>
