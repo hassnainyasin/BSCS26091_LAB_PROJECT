@@ -1,77 +1,14 @@
 bscs26091_ict_log.txt
 (BSCS26091)
-Task 1: Set up the notebook and install packages
-What I did: Opened a new Google Colab notebook and installed groq, pinecone, pypdf, gradio and langchain-text-splitters.
-Settings: Python 3 runtime, API keys stored in one settings cell (not shared).
-Problems and fixes: None.
-Result: All packages installed.
 
-Task 2: Upload the PDF and extract text
-What I did: Uploaded grokking-deep-learning.pdf and extracted text from every page with pypdf.
-Settings: Book PDF, text-based.
-Problems and fixes: None.
-Result: Text extracted successfully.
+Lab 13 – Development of a RAG-Based Chatbot (Prototyping Phase)
 
-Task 3: Chunking and embeddings (200/20, 500/50, 1000/100)
-What I did: Split the text with RecursiveCharacterTextSplitter and created embeddings with Cloudflare Workers AI @cf/baai/bge-large-en-v1.5 (1024 dimensions).
-Settings: chunk size/overlap 200/20, 500/50, 1000/100. Chunk count for 200: 3288.
-Problems and fixes: Cloudflare returned 429 Too Many Requests because I sent all chunks at once and re-ran the cell many times. Fixed by sending chunks in batches of 50 with waiting and retry, and using the same model locally in Colab as a fallback. Also got NameError (embeddings not defined) after a runtime restart; fixed by re-running the cells from the top.
-Result: Embeddings created for all three setups.
+In Lab 13, I started developing a RAG-based chatbot using Google Colab and Python. I created accounts on Groq, Pinecone and Cloudflare to obtain the required API credentials. I uploaded a PDF, extracted its text and divided it into smaller chunks. I generated embeddings using Cloudflare and stored them in Pinecone. I connected the chatbot with Groq to generate answers based on the PDF content. I also created a system prompt, tested different chunk sizes (200, 500 and 1000) and compared their results. Finally, I cleaned my notebook by removing API keys and uploaded the required project files to GitHub.
 
-Task 4: Store chunks in Pinecone
-What I did: Created one index per setup (bscs26091-chunk200, bscs26091-chunk500, bscs26091-chunk1000) and uploaded the vectors in batches.
-Settings: dimension 1024, cosine metric, serverless aws us-east-1.
-Problems and fixes: Got 409 ALREADY_EXISTS because I ran the create-index cell twice. Fixed by checking the existing index names first and reusing the index if it exists.
-Result: Three indexes created and filled.
+Lab 14 – Development of a RAG-Based Chatbot (Testing and Implementation Phase)
 
-Task 5: Connect Groq and write the system prompt
-What I did: Searched Pinecone (top_k=4) for each question and sent the found text, the chat history and my own system prompt to Groq model openai/gpt-oss-20b.
-Settings: top_k=4, model openai/gpt-oss-20b.
-Problems and fixes: Replaced the placeholder system prompt with my own. Handled Gradio chat history formats.
-Result: Chatbot answers from the PDF.
+In Lab 14, I moved my chatbot from Google Colab to a local project using Visual Studio Code and FastAPI. I created the backend using main.py and connected it to a frontend using HTML. I created a .env file to store API credentials securely and installed the required Python packages. I started the server using Uvicorn and tested the chatbot through my browser. I checked its normal responses, follow-up questions and off-topic questions. I also tested whether the chatbot revealed its internal instructions and improved the guardrail prompt to prevent information leaks. Finally, I updated my report and log file and pushed the project to GitHub.
 
-Task 6: Gradio chat window
-What I did: Launched gr.ChatInterface with share=True.
-Settings: share=True.
-Problems and fixes: None.
-Result: Chat window works and keeps follow-up context.
+Lab 15 – Designing the Frontend and Going Live (Deployment Phase)
 
-Task 7: Test all three setups
-What I did: Asked the same question to each index and saved the answers.
-Settings: same question, same top_k=4.
-Problems and fixes: None.
-Result: Answers recorded in the report table.
-
-Task 8: Report and GitHub
-What I did: Wrote the report PDF, replaced keys with placeholders in the notebook, uploaded exactly 3 files to the GitHub repo and submitted the link on GCR.
-Settings: Files: bscs26091_ICT_Lab13.ipynb, bscs26091_ICT_Lab13_Report.pdf, bscs26091_ICT_log.txt.
-Problems and fixes: Exposed API keys were deleted and replaced with new ones.
-Result: Submitted.
-
-Lab 14 Log - FastAPI Backend and Guardrail Testing (BSCS26091)
-
-Tasks 1-2: Set up the project
-What I did: Opened my repo in VS Code, added main.py in the root and index.html in the public folder.
-Problems and fixes: [None / describe]
-Result: Project structure ready.
-
-Tasks 3-5: Keys and packages
-What I did: Created .gitignore, .env and requirements.txt, made a virtual environment and installed the packages.
-Settings: Index used: [index name]
-Problems and fixes: [None / describe]
-Result: Packages installed.
-
-Tasks 6-7: System prompt and server
-What I did: Added my system prompt to main.py and ran uvicorn main:app --reload.
-Problems and fixes: [None / describe]
-Result: Chatbot opened at http://127.0.0.1:8000.
-
-Tasks 8-9: Testing
-What I did: Tested normal, follow-up, off-topic and leak questions.
-Problems and fixes: [which replies leaked, and what they mentioned]
-Result: Results recorded in the report.
-
-Tasks 10-11: Guardrail changes
-Change 1: [what I changed] - Why: [what leaked]
-Change 2: [what I changed] - Why: [what leaked]
-Result: No leaks in the final tests, and normal questions were still answered.
+In Lab 15, I learned about computer hardware, the boot process, operating systems, kernels and bootloaders. I also studied Unity 3D, mobile game development, AR, VR, XR and Unity 2D. For the capstone project, I used Antigravity to improve the chatbot's frontend design. I created separate HTML, CSS and JavaScript files and made manual changes to improve the interface. I tested the chatbot locally to check its design and functionality. After that, I pushed the frontend changes to GitHub and connected my repository to Vercel. I configured the required environment variables and deployed the chatbot. Finally, I tested the live website and prepared the required submission files.
