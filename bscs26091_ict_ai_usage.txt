@@ -1,0 +1,11 @@
+Lab 13 – Prototyping Phase
+
+In Lab 13, I used the Groq AI model to generate responses to users' questions. I used Cloudflare Workers AI to create text embeddings and Pinecone to store and search the document chunks. I prepared the PDF, divided its text into chunks, configured the services and created the system prompt. I also tested different chunk sizes and compared the chatbot's answers to find the most suitable setup.
+
+Lab 14 – Testing and Implementation Phase
+
+In Lab 14, I used the Groq AI model in my FastAPI-based chatbot to generate answers using the retrieved information. I worked on the backend and connected it to the frontend. I created and improved the guardrail prompt to prevent the chatbot from revealing its internal instructions. I tested normal questions, follow-up questions and different attempts to make the chatbot reveal its instructions. I reviewed the responses and made changes to improve the chatbot's behaviour.
+
+Lab 15 – Frontend Design and Deployment Phase
+
+In Lab 15, I used Antigravity AI to help design and improve the chatbot's frontend. I provided prompts describing the design I wanted and reviewed the changes suggested by the AI. I used its assistance to improve the HTML, CSS and JavaScript files. I also made manual changes myself to improve the interface and checked that the backend files were not modified. Finally, I tested the chatbot locally and deployed the project using GitHub and Vercel.
